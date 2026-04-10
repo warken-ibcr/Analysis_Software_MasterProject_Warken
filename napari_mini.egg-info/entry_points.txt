@@ -1,0 +1,2 @@
+[console_scripts]
+napari-mini = napari_mini.app:main

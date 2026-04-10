@@ -1,0 +1,6 @@
+app
+core
+live_visualization
+napari_mini
+pipeline
+segmentation

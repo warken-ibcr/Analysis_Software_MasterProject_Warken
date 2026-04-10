@@ -1,0 +1,67 @@
+# Minimale Pipeline-Config (kannst du später erweitern)
+config_path: config/params.yaml
+workdir: runs/demo
+source_image: D:\Warken\Masterproject\Data_Analysis\Test_DataSets\10.11.25\MCF-10A_rescaled.tif
+#D:\Warken\Masterproject\Mastermeetings\12.15.25\Hypoxie-Experimente\12.02.25\MCF-10A_1%O2_3D_on_Top_+CAMP-_Test_Stack.tif
+flags:
+  load_data_tf                    : true
+  start_segmentation_tf           : true
+  build_cells_tf                  : true
+  build_cluster_mask_tf           : true
+  build_cluster_assignment_tf     : true
+  interactive_viz_tf              : true
+  live_view_tf                    : true
+  
+  
+  show_raw_tf                     : true 
+  show_masks_tf                   : true
+  show_relabeled_cell_mask_tf     : true
+  show_cluster_mask_tf            : true
+  show_centroids_tf               : true
+  show_polarisations_vector_tf    : true
+  show_radial_vector_tf           : true
+
+segmentation:
+  - name: cytoplasm
+    #General parameters
+    method            : cellpose
+    model_type        : 'cpsam' 
+    channels          : [1,0]
+    do_3D             : True
+
+    # Main Segmenting Parameters
+    diameter          :  # Set to 0 for automatic diameter detection, otherwise specify the diameter in pixels 
+    flow_threshold    : 0.4 #increase if less ROI's are displayed than expected
+    cellprob_threshold: -6                                  
+    normalize         : True
+    niter             : 1000
+    
+  - name: nuclei
+    #General parameters
+    method            : cellpose
+    model_type        : 'cpsam' 
+    channels          : [0]
+    do_3D             : True
+
+    # Main Segmenting Parameters
+    diameter          : 100 # Set to 0 for automatic diameter detection, otherwise specify the diameter in pixels 
+    flow_threshold    : 0.4 #increase if less ROI's are displayed than expected
+    cellprob_threshold: -2                                  
+    normalize         : True
+    niter             : 1000
+  
+#voxel_size:
+#  x: 0.0825
+#  y: 0.0825
+#  z: 1
+
+#  - name: DSG2
+#    #General parameters
+#    method            : threshold
+#    channels          : 1
+#    relative_low      : 0.2
+#    relative_high     : 0.9 
+
+
+
+ 

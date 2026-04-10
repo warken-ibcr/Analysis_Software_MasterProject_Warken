@@ -1,0 +1,9 @@
+pyproject.toml
+napari_mini/__init__.py
+napari_mini/app.py
+napari_mini.egg-info/PKG-INFO
+napari_mini.egg-info/SOURCES.txt
+napari_mini.egg-info/dependency_links.txt
+napari_mini.egg-info/entry_points.txt
+napari_mini.egg-info/requires.txt
+napari_mini.egg-info/top_level.txt

@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: napari-mini
+Version: 0.1.0
+Requires-Python: >=3.9
+Requires-Dist: napari[all]
+Requires-Dist: qtpy
